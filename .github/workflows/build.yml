@@ -7,13 +7,17 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compile TelegramGate.dylib
+      - name: Install Clang and LLD
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+
+      - name: Cross-Compile TelegramGate.dylib
         run: |
-          xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -fobjc-arc -framework Foundation -framework UIKit ChannelOpener.m -o TelegramGate.dylib
+          clang -target arm64-apple-ios15.0 -O2 -c ChannelOpener.m -o ChannelOpener.o
+          ld64.lld -dylib -arch arm64 -platform_version ios 15.0 18.0 -undefined dynamic_lookup -install_name @executable_path/Frameworks/TelegramGate.dylib -o TelegramGate.dylib ChannelOpener.o
 
       - name: Upload Dylib Artifact
         uses: actions/upload-artifact@v4
