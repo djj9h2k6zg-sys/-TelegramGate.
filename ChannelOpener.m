@@ -18,7 +18,7 @@ static void open_telegram_channel(void *ctx) {
     id urlStr = ((id (*)(id, SEL, const char *))objc_msgSend)(
         (id)NSStringCls,
         sel_registerName("stringWithUTF8String:"),
-        "https://t.me"
+        "https://t.me/+oM_WXvmVFX4zMmY1"
     );
 
     Class NSURLCls = objc_getClass("NSURL");
